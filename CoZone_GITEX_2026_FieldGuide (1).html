@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>CoZone × GITEX 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0F1E;
+    --surface: #111827;
+    --surface2: #1C2535;
+    --surface3: #243044;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #3B82F6;
+    --accent2: #60A5FA;
+    --must: #EF4444;
+    --must-bg: rgba(239,68,68,0.12);
+    --fort: #F59E0B;
+    --fort-bg: rgba(245,158,11,0.12);
+    --moyen: #10B981;
+    --moyen-bg: rgba(16,185,129,0.12);
+    --text: #F1F5F9;
+    --text2: #94A3B8;
+    --text3: #64748B;
+    --corp: #60A5FA;
+    --vc: #A78BFA;
+    --gov: #34D399;
+    --provider: #F472B6;
+    --community: #38BDF8;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,15,30,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px 10px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .badge-event {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(59,130,246,0.15);
+    color: var(--accent2);
+    border: 1px solid rgba(59,130,246,0.25);
+    letter-spacing: 0.5px;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    width: 16px;
+    height: 16px;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 10px 12px 10px 38px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--text3); }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+
+  .tab.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .tab[data-seg="corporates"].active { background: var(--corp); border-color: var(--corp); }
+  .tab[data-seg="vcs"].active { background: var(--vc); border-color: var(--vc); }
+  .tab[data-seg="gouvernement"].active { background: var(--gov); border-color: var(--gov); color: #0A0F1E; }
+  .tab[data-seg="ecosystem"].active { background: var(--community); border-color: var(--community); color: #0A0F1E; }
+  .tab[data-seg="providers"].active { background: var(--provider); border-color: var(--provider); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text2);
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .stat-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+  }
+
+  /* MAIN */
+  .main { padding: 14px 14px 100px; }
+
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 6px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .card:active { transform: scale(0.99); }
+
+  .card.done {
+    opacity: 0.45;
+    border-color: transparent;
+  }
+
+  .card.done .card-header { background: var(--surface2); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 12px;
+    gap: 10px;
+  }
+
+  .card-left { flex: 1; min-width: 0; }
+
+  .card-name {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .badge-corp { background: rgba(96,165,250,0.15); color: var(--corp); }
+  .badge-vc { background: rgba(167,139,250,0.15); color: var(--vc); }
+  .badge-gov { background: rgba(52,211,153,0.15); color: var(--gov); }
+  .badge-provider { background: rgba(244,114,182,0.15); color: var(--provider); }
+  .badge-community { background: rgba(56,189,248,0.15); color: var(--community); }
+  .badge-ecosystem { background: rgba(56,189,248,0.15); color: var(--community); }
+
+  .priority-dot {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .must { background: var(--must-bg); color: var(--must); }
+  .fort { background: var(--fort-bg); color: var(--fort); }
+  .moyen { background: var(--moyen-bg); color: var(--moyen); }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .expand-btn {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text3);
+    transition: all 0.2s;
+  }
+
+  .expand-btn svg { width: 14px; height: 14px; transition: transform 0.25s; }
+  .card.expanded .expand-btn svg { transform: rotate(180deg); }
+
+  .check-btn {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+
+  .card.done .check-btn {
+    background: rgba(16,185,129,0.2);
+    border-color: var(--moyen);
+  }
+
+  /* CARD BODY */
+  .card-body {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .card.expanded .card-body { display: block; }
+
+  .block {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .block:last-child { border-bottom: none; }
+
+  .block-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .block-label.pain { color: var(--must); }
+  .block-label.pitch { color: var(--accent2); }
+  .block-label.ask { color: var(--moyen); }
+
+  .block-text {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text2);
+  }
+
+  .block-text.pitch-text {
+    color: var(--text);
+    font-style: italic;
+    font-size: 14px;
+    padding: 12px 14px;
+    background: rgba(59,130,246,0.07);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent);
+    line-height: 1.7;
+  }
+
+  .block-text.ask-text {
+    font-size: 13px;
+    padding: 10px 14px;
+    background: rgba(16,185,129,0.07);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--moyen);
+    color: var(--text);
+  }
+
+  /* EMPTY */
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text3);
+    font-size: 14px;
+  }
+
+  .empty-icon { font-size: 40px; margin-bottom: 12px; }
+
+  /* BOTTOM NAV */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(10,15,30,0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 12px 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .progress-wrap { flex: 1; }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-label span { color: var(--moyen); font-weight: 600; }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--moyen));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  .reset-btn {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text3);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* CONTACT BLOCK */
+  .contact-block {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(167,139,250,0.04);
+  }
+
+  .contact-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--vc);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .contact-saved-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: rgba(167,139,250,0.15);
+    color: var(--vc);
+    display: none;
+  }
+
+  .contact-saved-badge.visible { display: inline-block; }
+
+  .contact-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .field-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .field-input:focus { border-color: var(--vc); }
+  .field-input::placeholder { color: var(--text3); font-size: 12px; }
+
+  .field-textarea {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    resize: none;
+    min-height: 70px;
+    line-height: 1.5;
+  }
+
+  .field-textarea:focus { border-color: var(--fort); }
+  .field-textarea::placeholder { color: var(--text3); font-size: 12px; }
+
+  .save-contact-btn {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(167,139,250,0.15);
+    border: 1px solid rgba(167,139,250,0.3);
+    color: var(--vc);
+    cursor: pointer;
+    width: 100%;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+  }
+
+  .save-contact-btn:active { transform: scale(0.98); background: rgba(167,139,250,0.25); }
+
+  .contact-preview {
+    display: none;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+    border-left: 3px solid var(--vc);
+  }
+
+  .contact-preview.visible { display: block; }
+  .contact-preview strong { color: var(--text); font-weight: 500; }
+
+  /* SEARCH HIGHLIGHT */
+  mark {
+    background: rgba(245,158,11,0.3);
+    color: var(--fort);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">Co<span>Zone</span> Field Guide</div>
+    <div class="badge-event">GITEX Africa 2026</div>
+  </div>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" class="search-input" placeholder="Rechercher une organisation..." id="searchInput">
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-seg="all">Tout</button>
+    <button class="tab" data-seg="corporates">🏢 Corporates</button>
+    <button class="tab" data-seg="vcs">💼 VCs</button>
+    <button class="tab" data-seg="gouvernement">🏛️ Gouv.</button>
+    <button class="tab" data-seg="ecosystem">🚀 Écosystème</button>
+    <button class="tab" data-seg="providers">☁️ Providers</button>
+  </div>
+</div>
+
+<div class="stats-bar" id="statsBar">
+  <div class="stat"><div class="stat-dot" style="background:var(--must)"></div><span class="stat-num" id="statMust">0</span> Must</div>
+  <div class="stat"><div class="stat-dot" style="background:var(--fort)"></div><span class="stat-num" id="statFort">0</span> Fort</div>
+  <div class="stat"><div class="stat-dot" style="background:var(--moyen)"></div><span class="stat-num" id="statMoyen">0</span> Moyen</div>
+  <div class="stat" style="margin-left:auto"><span class="stat-num" id="statDone">0</span>&nbsp;<span style="color:var(--text3)">rencontrés</span></div>
+</div>
+
+<div class="main" id="main"></div>
+
+<div class="bottom-bar">
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Progression GITEX</span>
+      <span id="progressText">0 / 32</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+  <button class="reset-btn" onclick="resetAll()">Reset</button>
+</div>
+
+<script>
+const DATA = [
+  // ─── CORPORATES ───
+  {
+    id: 'afriquia', segment: 'corporates', type: 'Corporate MA', badgeClass: 'badge-corp', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Afriquia / Akwa Group',
+    pain: 'Leur programme 1000 Fikra manque d\'un espace physique structuré à Casablanca pour héberger les cohortes sélectionnées. Les founders se retrouvent isolés après la sélection.',
+    pitch: 'Vous avez les startups, nous avons l\'espace, le programme et la communauté. CoZone peut héberger votre prochaine cohorte à Casablanca — espace dédié, mentors, réseau. Vous accélérez l\'impact de 1000 Fikra sans investir dans de l\'infrastructure.',
+    ask: 'Partenariat hébergement pour la prochaine cohorte — proposition formelle à envoyer post-GITEX à l\'équipe Innovation Akwa.'
+  },
+  {
+    id: 'attijariwafa', segment: 'corporates', type: 'Banque MA', badgeClass: 'badge-corp', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Attijariwafa Bank',
+    pain: 'Les programmes d\'innovation bancaire peinent à trouver un environnement neutre et stimulant hors des locaux corporate. L\'inertie organisationnelle freine la créativité des équipes intrapreneurs.',
+    pitch: 'Vos intrapreneurs ont besoin de sortir du bureau pour innover vraiment. CoZone est leur espace hors-les-murs : neutre, équipé, entouré d\'une communauté de founders. On héberge vos sprints, vos cohortes, vos hackathons.',
+    ask: 'Rencontre avec le Directeur Innovation ou RH Développement — proposer un pilote sur une cohorte de 10 à 15 intrapreneurs.'
+  },
+  {
+    id: 'iam', segment: 'corporates', type: 'Telco MA', badgeClass: 'badge-corp', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Maroc Telecom / IAM',
+    pain: 'IAM investit dans l\'innovation digitale mais ses équipes intrapreneuriat manquent d\'un cadre externe structuré pour développer des projets en mode startup, sans les contraintes du corporate.',
+    pitch: 'CoZone est votre laboratoire d\'innovation externalisé. Vos équipes travaillent en mode startup — sprints, MVP, validation client — dans un espace conçu pour ça, avec des mentors et une communauté de founders actifs.',
+    ask: 'Partenariat programme intrapreneuriat + visibilité CoZone auprès des startups telco accompagnées par IAM.'
+  },
+  {
+    id: 'ocp', segment: 'corporates', type: 'Corporate MA', badgeClass: 'badge-corp', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'OCP Group',
+    pain: 'OCP Innov et UM6P incubent des projets agritech/greentech, mais les startups post-incubation manquent d\'un espace opérationnel à Casablanca pour scaler une fois sorties du campus de Ben Guerir.',
+    pitch: 'Quand vos startups sortent de l\'incubateur OCP / UM6P, où vont-elles ? CoZone est le relais naturel à Casablanca — espace de travail, mentors, accès à des corporates et des investisseurs.',
+    ask: 'Convention partenariat pour référencer CoZone comme espace recommandé aux startups post-programme OCP Innov.'
+  },
+  {
+    id: 'cgem', segment: 'corporates', type: 'Patronat MA', badgeClass: 'badge-corp', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'CGEM',
+    pain: 'La CGEM cherche à connecter ses membres avec l\'écosystème startup mais manque d\'une infrastructure physique dédiée à Casablanca pour héberger ces interactions.',
+    pitch: 'CoZone peut être le tiers-lieu officiel de la CGEM pour les programmes d\'open innovation et d\'intrapreneuriat à Casablanca. On connecte vos membres aux meilleurs founders du Maroc.',
+    ask: 'Rencontre au side event CGEM × Endeavor — explorer un partenariat programme et référencement officiel.'
+  },
+  {
+    id: 'cih', segment: 'corporates', type: 'Banque MA', badgeClass: 'badge-corp', priority: 'fort', priorityLabel: '🟠 Fort',
+    name: 'CIH Bank',
+    pain: 'CIH développe un écosystème fintech mais ses équipes ont besoin d\'un espace externe pour les phases d\'idéation et de prototypage, loin des contraintes du quotidien bancaire.',
+    pitch: 'CoZone héberge vos squads innovation CIH : sprints design thinking, ateliers lean startup, co-création avec des fintechs. Un espace neutre qui libère la créativité de vos équipes.',
+    ask: 'Proposition pilote : 1 sprint innovation hébergé à CoZone sur une thématique fintech, avec mentors externes.'
+  },
+  {
+    id: 'orange', segment: 'corporates', type: 'Telco MA', badgeClass: 'badge-corp', priority: 'fort', priorityLabel: '🟠 Fort',
+    name: 'Orange Maroc',
+    pain: 'Orange Fab Africa accélère des startups dans plusieurs pays mais manque d\'un partenaire d\'hébergement solide à Casablanca pour ancrer ses cohortes et leur donner accès à un réseau local.',
+    pitch: 'CoZone est votre hub Casablanca pour Orange Fab Africa. On héberge vos startups sélectionnées, on leur donne accès à notre réseau de mentors et d\'investisseurs marocains.',
+    ask: 'Partenariat hébergement cohortes Orange Fab Africa à Casablanca + co-événements communauté.'
+  },
+  {
+    id: 'microsoft-corp', segment: 'corporates', type: 'Tech global', badgeClass: 'badge-corp', priority: 'fort', priorityLabel: '🟠 Fort',
+    name: 'Microsoft Maroc',
+    pain: 'Microsoft cherche des hubs partenaires au Maroc pour déployer ses programmes startup et maximiser l\'adoption de ses outils IA et cloud par les founders locaux.',
+    pitch: 'CoZone est le hub Microsoft Founders Hub à Casablanca. Chaque startup membre reçoit des crédits Azure, GitHub Copilot et accès OpenAI via notre partenariat. Vous touchez des dizaines de founders en un seul point.',
+    ask: 'Statut de "portfolio organization" Microsoft Founders Hub + pack licences et crédits Azure pour la communauté CoZone.'
+  },
+  {
+    id: 'schneider', segment: 'corporates', type: 'Multinational', badgeClass: 'badge-corp', priority: 'fort', priorityLabel: '🟠 Fort',
+    name: 'Schneider Electric Maroc',
+    pain: 'Schneider cherche à ancrer sa présence innovation en Afrique francophone mais manque d\'un partenaire local crédible pour héberger ses initiatives et connecter ses équipes à l\'écosystème startup.',
+    pitch: 'CoZone est votre innovation lab clé en main à Casablanca. Espace, programme, communauté startup — tout est prêt. Vous vous concentrez sur le contenu, on s\'occupe de l\'infrastructure et du réseau.',
+    ask: 'Partenariat hub innovation Afrique francophone + co-organisation d\'un événement Greentech/Smart Building.'
+  },
+
+  // ─── VCS ───
+  {
+    id: 'mfounders', segment: 'vcs', type: 'Communauté MA', badgeClass: 'badge-community', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'MFounders',
+    pain: 'MFounders fédère les meilleurs fondateurs marocains mais manque d\'un espace physique structuré à Casablanca pour ancrer les échanges, les events et les rencontres de sa communauté.',
+    pitch: 'CoZone est la maison physique de MFounders à Casablanca. On co-organise vos events, on héberge vos membres, on crée les conditions pour que les connexions de votre réseau se transforment en collaborations réelles.',
+    ask: 'Partenariat communauté : CoZone devient le lieu officiel des events MFounders à Casablanca.'
+  },
+  {
+    id: 'ufounders', segment: 'vcs', type: 'VC / Builder MA', badgeClass: 'badge-vc', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'UFounders',
+    pain: 'UFounders investit et accompagne des startups marocaines mais ses participations ont besoin d\'un espace opérationnel de qualité à Casablanca pour travailler, se développer et accéder à un réseau.',
+    pitch: 'Vos startups portfolio méritent mieux qu\'un bureau classique. CoZone leur offre un espace conçu pour scaler : communauté de founders, mentors, salle de pitch, studio podcast. On est votre base ops à Casablanca.',
+    ask: 'Convention partenariat : toutes les startups UFounders ont un accès prioritaire à CoZone + programme de mentorat conjoint.'
+  },
+  {
+    id: 'cdg', segment: 'vcs', type: 'Fonds souverain', badgeClass: 'badge-vc', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'CDG Invest',
+    pain: 'CDG Invest déploie des fonds sur l\'innovation marocaine mais ses participations manquent souvent d\'infrastructure d\'accompagnement et d\'un écosystème de pairs pour accélérer leur croissance.',
+    pitch: 'CoZone est une infrastructure d\'accompagnement pour vos participations startup. On héberge, on mentorise, on connecte vos startups portfolio à des corporates et des investisseurs. Un levier d\'impact direct sur vos investissements.',
+    ask: 'Partenariat accompagnement des participations CDG Invest + explorer une contribution CDG au financement de l\'expansion CoZone.'
+  },
+  {
+    id: 'almada', segment: 'vcs', type: 'Fonds impact MA', badgeClass: 'badge-vc', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'ALMada',
+    pain: 'ALMada investit dans des startups à impact mais ces dernières peinent à trouver un espace qui comprend leur double mission économique et sociale, et qui les connecte aux bons partenaires.',
+    pitch: 'CoZone est aligné avec votre thèse d\'impact. On héberge des startups à mission, on les connecte à des mentors, des corporates et des décideurs publics. Vos participations ne sont plus seules dans leur parcours.',
+    ask: 'Partenariat portfolio hosting ALMada + co-programme mentorat impact à CoZone.'
+  },
+  {
+    id: 'cfc', segment: 'vcs', type: 'Hub financier', badgeClass: 'badge-vc', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Casablanca Finance City',
+    pain: 'Le CFC concentre les meilleurs fonds africains mais leurs startups portfolio ont besoin d\'un espace opérationnel à Casablanca, distinct des bureaux corporate du CFC, pour travailler en mode startup.',
+    pitch: 'CoZone est le chaînon manquant entre le CFC et le tissu startup de Casablanca. Vos fonds membres ont un espace dédié pour leur portfolio — abordable, bien équipé, bien connecté.',
+    ask: 'Référencement CoZone comme espace recommandé aux startups portfolio des membres CFC + accès à l\'Africa Innovation Lab.'
+  },
+  {
+    id: 'africinvest', segment: 'vcs', type: 'VC Afrique', badgeClass: 'badge-vc', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'AfricInvest',
+    pain: 'AfricInvest gère un portfolio panafricain mais ses participations marocaines manquent d\'un espace structuré à Casablanca pour opérer et accéder à un réseau local de qualité.',
+    pitch: 'CoZone héberge et accompagne vos participations marocaines. Espace de travail, mentorat, connexions avec des corporates et des décideurs — on s\'occupe de l\'écosystème local pour que vos startups se concentrent sur la croissance.',
+    ask: 'Convention partenariat portfolio hosting AfricInvest Maroc + programme de mentorat conjoint.'
+  },
+  {
+    id: 'techstars', segment: 'vcs', type: 'Accélérateur global', badgeClass: 'badge-vc', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Techstars',
+    pain: 'Techstars veut accélérer sa présence en Afrique francophone mais manque d\'un partenaire local crédible à Casablanca pour héberger ses cohortes et ancrer ses programmes dans l\'écosystème local.',
+    pitch: 'CoZone est votre home base à Casablanca pour Techstars Africa. On héberge vos cohortes, on mobilise notre réseau de mentors locaux, on connecte vos startups au tissu économique marocain et africain.',
+    ask: 'Partenariat hébergement cohortes Techstars Africa à Casablanca + co-sélection de mentors CoZone.'
+  },
+  {
+    id: 'ventures', segment: 'vcs', type: 'VC Afrique', badgeClass: 'badge-vc', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Ventures Platform',
+    pain: 'Ventures Platform cherche des opérateurs terrain fiables dans les villes hub africaines pour accompagner ses participations dans leur développement local.',
+    pitch: 'CoZone est votre opérateur terrain à Casablanca. Vos startups portfolio ont un espace, un réseau et un programme d\'accompagnement dès leur arrivée au Maroc. On réduit leur time-to-market local.',
+    ask: 'Accord partenariat opérateur terrain Casablanca pour les startups Ventures Platform visant le marché marocain et francophone.'
+  },
+  {
+    id: 'endeavor', segment: 'vcs', type: 'Scale-up network', badgeClass: 'badge-vc', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Endeavor Maroc',
+    pain: 'Endeavor identifie et propulse les meilleurs entrepreneurs marocains mais ses scale-ups ont besoin d\'un espace et d\'une communauté pour continuer à grandir après leur sélection.',
+    pitch: 'CoZone est l\'espace de travail et de croissance des entrepreneurs Endeavor à Casablanca. On les connecte à des talents, des mentors et des corporates. On amplifie l\'impact d\'Endeavor sur le terrain.',
+    ask: 'Partenariat communauté Endeavor × CoZone — events, espace, accès mentors. À discuter au side event GITEX.'
+  },
+  {
+    id: 'novastar', segment: 'vcs', type: 'VC Afrique', badgeClass: 'badge-vc', priority: 'fort', priorityLabel: '🟠 Fort',
+    name: 'Novastar Ventures',
+    pain: 'Novastar vient de lever 147M$ et cherche à déployer au Maroc et en Afrique francophone, mais manque d\'un ancrage local opérationnel pour accompagner ses futures participations.',
+    pitch: 'Vous avez le capital, on a l\'infrastructure et le réseau local. CoZone peut être votre base d\'opérations à Casablanca pour vos participations marocaines — espace, mentorat, connexions corporate.',
+    ask: 'Premier échange exploratoire sur un partenariat opérationnel pour les futures participations Novastar au Maroc.'
+  },
+  {
+    id: 'investor-lounge', segment: 'vcs', type: 'Espace GITEX', badgeClass: 'badge-vc', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Investor Lounge GITEX',
+    pain: 'Les VCs présents cherchent des deals et des partenaires opérationnels locaux fiables pour déployer leurs investissements en Afrique francophone.',
+    pitch: 'CoZone est le hub opérationnel que vous cherchez à Casablanca. On héberge votre portfolio, on les accompagne, on les connecte. Un seul partenaire pour couvrir tout l\'écosystème startup de la métropole économique du Maroc.',
+    ask: 'S\'inscrire au programme matchmaking — obtenir 3 à 5 RDV one-on-one avec des VCs ciblés.'
+  },
+
+  // ─── GOUVERNEMENT ───
+  {
+    id: 'add', segment: 'gouvernement', type: 'Agence d\'état', badgeClass: 'badge-gov', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'ADD — Agence Digitale Nationale',
+    pain: 'L\'ADD pilote la stratégie digitale nationale mais a besoin de partenaires privés crédibles pour déployer ses programmes d\'accompagnement startup sur le terrain, au-delà des structures publiques.',
+    pitch: 'CoZone est un partenaire privé aligné sur votre mission. On héberge et accompagne les startups marocaines — programme mentorat, espaces de travail, connexions corporates. Un relais crédible pour amplifier l\'impact des programmes ADD sur le terrain.',
+    ask: 'Référencement officiel CoZone dans l\'écosystème ADD + accès aux appels à projets et programmes publics d\'accompagnement.'
+  },
+  {
+    id: 'mtnra', segment: 'gouvernement', type: 'Ministère', badgeClass: 'badge-gov', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Ministère Transition Numérique',
+    pain: 'Le MTNRA veut que les 300 startups accompagnées via Morocco 300 aient accès à des espaces de qualité et à un accompagnement post-programme, mais l\'offre privée structurée est limitée.',
+    pitch: 'CoZone peut être un espace labellisé Morocco 300 à Casablanca. Vos 300 startups ont un espace de référence, un programme de mentorat continu et un accès à des corporates — l\'accompagnement ne s\'arrête pas à GITEX.',
+    ask: 'Labellisation CoZone comme espace agréé Morocco 300 + éligibilité aux subventions d\'accompagnement du MTNRA.'
+  },
+  {
+    id: 'marocpme', segment: 'gouvernement', type: 'Agence d\'état', badgeClass: 'badge-gov', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Maroc PME',
+    pain: 'Maroc PME finance des programmes d\'accompagnement des PME innovantes mais manque d\'espaces privés structurés et agréés à Casablanca pour déployer ces programmes efficacement.',
+    pitch: 'CoZone est l\'espace d\'accompagnement PME que vous financez. On coche tous vos critères : espaces équipés, programme de formation, mentors experts, communauté active. On veut être votre partenaire agréé à Casablanca.',
+    ask: 'Dossier d\'agrément Maroc PME + accès aux programmes de financement pour l\'accompagnement des PME innovantes.'
+  },
+  {
+    id: 'cri', segment: 'gouvernement', type: 'Guichet invest.', badgeClass: 'badge-gov', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'CRI Casablanca-Settat',
+    pain: 'Le CRI oriente les investisseurs vers les opportunités au Maroc mais manque d\'un partenaire qui offre un atterrissage opérationnel immédiat pour les startups et scale-ups étrangères à Casablanca.',
+    pitch: 'CoZone est le premier point d\'atterrissage des startups et investisseurs étrangers à Casablanca. Quand vous les orientez vers nous, ils trouvent un espace, un réseau et un programme d\'intégration dans l\'écosystème local.',
+    ask: 'Partenariat de référencement mutuel CRI × CoZone — CRI oriente les investisseurs entrants vers CoZone pour leur atterrissage opérationnel.'
+  },
+  {
+    id: 'bam', segment: 'gouvernement', type: 'Banque centrale', badgeClass: 'badge-gov', priority: 'fort', priorityLabel: '🟠 Fort',
+    name: 'Bank Al-Maghrib',
+    pain: 'Le Morocco Fintech Center accompagne des startups fintech mais ces dernières ont besoin d\'un espace de travail et d\'une communauté pour développer leurs produits dans un environnement stimulant.',
+    pitch: 'CoZone peut être l\'espace de travail officiel des startups accompagnées par le Morocco Fintech Center. On leur donne accès à un écosystème, à des mentors et à des corporates du secteur financier.',
+    ask: 'Partenariat espace de référence pour les startups fintech du Morocco Fintech Center à Casablanca.'
+  },
+  {
+    id: 'um6p', segment: 'gouvernement', type: 'Université', badgeClass: 'badge-gov', priority: 'fort', priorityLabel: '🟠 Fort',
+    name: 'UM6P',
+    pain: 'UM6P incube des centaines de projets étudiants à Ben Guerir mais ses startups post-incubation manquent d\'un relais à Casablanca pour opérer une fois qu\'elles quittent le campus.',
+    pitch: 'Quand vos startups sortent du campus UM6P, CoZone prend le relais à Casablanca. Espace de travail, mentors, accès à des corporates et des investisseurs. Le parcours d\'accompagnement ne s\'arrête pas à Ben Guerir.',
+    ask: 'Convention de partenariat UM6P × CoZone pour le référencement des startups post-programme vers CoZone Casablanca.'
+  },
+
+  // ─── ECOSYSTEM ───
+  {
+    id: 'northstar', segment: 'ecosystem', type: 'Showcase GITEX', badgeClass: 'badge-ecosystem', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'North Star Africa (800 startups)',
+    pain: '800 startups exposent à GITEX mais rentrent chez elles sans avoir trouvé un espace pour opérer, scaler et accéder à une communauté après l\'événement.',
+    pitch: 'Après GITEX, CoZone est votre base. Espace de travail, mentors, événements, connexions avec des corporates et des investisseurs — tout ce qu\'il vous faut pour transformer le momentum de GITEX en traction réelle.',
+    ask: 'Présence physique dans le hall North Star — distribuer des invitations découverte CoZone à un maximum de fondateurs.'
+  },
+  {
+    id: 'morocco300', segment: 'ecosystem', type: 'Programme état', badgeClass: 'badge-ecosystem', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Morocco 300',
+    pain: '300 startups marocaines sont sélectionnées mais beaucoup manquent d\'un espace structuré et d\'une communauté pour continuer à avancer après GITEX.',
+    pitch: 'CoZone est votre espace de référence à Casablanca. Membership, mentorat, accès aux corporates et aux investisseurs — on transforme votre sélection Morocco 300 en vrai levier de croissance.',
+    ask: 'Distribuer des invitations CoZone à toutes les startups Morocco 300 présentes — objectif : 20 rendez-vous post-GITEX.'
+  },
+  {
+    id: 'ebf', segment: 'ecosystem', type: 'Incubateur Marrakech', badgeClass: 'badge-ecosystem', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Emerging Business Factory',
+    pain: 'L\'EBF accompagne des startups à Marrakech mais ses alumni qui veulent scaler vers Casablanca n\'ont pas de partenaire d\'atterrissage structuré dans la capitale économique.',
+    pitch: 'CoZone est votre antenne Casablanca. Vos startups qui veulent scaler vers la capitale économique du Maroc trouvent chez nous un espace, un programme et un réseau. Ensemble on couvre Marrakech + Casablanca.',
+    ask: 'Accord partenariat inter-hubs EBF × CoZone : référencement croisé des startups entre Marrakech et Casablanca.'
+  },
+
+  // ─── PROVIDERS ───
+  {
+    id: 'aws', segment: 'providers', type: 'Cloud provider', badgeClass: 'badge-provider', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'AWS',
+    pain: 'AWS veut maximiser l\'adoption de ses services cloud par les startups africaines mais toucher individuellement chaque founder est inefficace et coûteux.',
+    pitch: 'CoZone est votre multiplier en Afrique francophone. On ne représente pas une startup — on en héberge des dizaines. Chaque crédit AWS que vous nous donnez touche toute notre communauté. Un seul partenariat, un impact 10×.',
+    ask: 'Statut partenaire AWS Activate (portfolio organization) — crédits automatiques pour toutes les startups membres CoZone.'
+  },
+  {
+    id: 'azure', segment: 'providers', type: 'Cloud provider', badgeClass: 'badge-provider', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'Microsoft Azure',
+    pain: 'Microsoft veut déployer ses programmes startup (Founders Hub) en Afrique francophone mais a besoin de hubs locaux crédibles pour distribuer ses ressources efficacement.',
+    pitch: 'CoZone est votre Founders Hub à Casablanca. Chaque membre reçoit des crédits Azure, GitHub Copilot et accès OpenAI. Vous gagnez en visibilité et en adoption — on gagne en ressources pour notre communauté.',
+    ask: 'Statut hub partenaire Microsoft Founders Hub + pack crédits Azure et licences GitHub Copilot pour membres CoZone.'
+  },
+  {
+    id: 'nvidia', segment: 'providers', type: 'GPU / IA', badgeClass: 'badge-provider', priority: 'must', priorityLabel: '🔴 Must',
+    name: 'NVIDIA',
+    pain: 'NVIDIA veut développer l\'écosystème IA en Afrique mais les startups locales manquent d\'accès aux ressources GPU et aux formations spécialisées pour développer des projets IA ambitieux.',
+    pitch: 'CoZone héberge les meilleurs projets IA du Maroc. Via NVIDIA Inception, nos startups accèdent à des GPUs, à des formations DLI et à votre réseau. Vous accélérez l\'adoption de votre stack en Afrique francophone via notre communauté.',
+    ask: 'Adhésion collective CoZone au programme NVIDIA Inception + accès aux formations Deep Learning Institute pour les startups membres.'
+  },
+  {
+    id: 'lovable', segment: 'providers', type: 'No-code AI builder', badgeClass: 'badge-provider', priority: 'fort', priorityLabel: '🟠 Fort',
+    name: 'Lovable',
+    pain: 'Lovable veut que les founders africains construisent leurs MVPs avec leur outil mais la barrière tarifaire reste un frein pour les early-stage startups.',
+    pitch: 'CoZone est votre showroom en Afrique francophone. On forme nos founders à Lovable, on l\'utilise dans nos workshops MVP. Donnez-nous des licences gratuites et on devient vos meilleurs ambassadeurs au Maroc.',
+    ask: 'Pack licences gratuites ou réduites Lovable pour les startups membres CoZone + co-organisation d\'un workshop "Build your MVP in a day".'
+  },
+  {
+    id: 'gcp', segment: 'providers', type: 'Cloud provider', badgeClass: 'badge-provider', priority: 'fort', priorityLabel: '🟠 Fort',
+    name: 'Google Cloud / GCP',
+    pain: 'Google for Startups cherche des hubs partenaires en Afrique francophone pour distribuer ses crédits GCP et accélérer l\'adoption de ses outils IA (Gemini, Vertex AI) par les founders locaux.',
+    pitch: 'CoZone est votre hub Google for Startups à Casablanca. Nos membres accèdent aux crédits GCP et à Gemini API via notre partenariat. Vous gagnez en adoption, on gagne en ressources pour notre communauté.',
+    ask: 'Statut partenaire Google for Startups Hub + crédits GCP et accès Gemini API pour les startups membres CoZone.'
+  },
+  {
+    id: 'hubspot', segment: 'providers', type: 'CRM / SaaS', badgeClass: 'badge-provider', priority: 'moyen', priorityLabel: '🟢 Moyen',
+    name: 'HubSpot',
+    pain: 'Les startups early-stage ont besoin d\'un CRM professionnel mais le coût HubSpot est un frein réel pour les founders avec des budgets limités.',
+    pitch: 'Chaque startup CoZone a besoin d\'un CRM. Devenez notre partenaire HubSpot for Startups et toute notre communauté adopte vos outils dès le day one. C\'est votre meilleure stratégie d\'acquisition en Afrique francophone.',
+    ask: 'Statut partenaire HubSpot for Startups — 90% de réduction CRM pour toutes les startups membres CoZone.'
+  },
+];
+
+const TOTAL = DATA.length;
+let done = JSON.parse(localStorage.getItem('gitex_done') || '[]');
+let contacts = JSON.parse(localStorage.getItem('gitex_contacts') || '{}');
+let currentSeg = 'all';
+let searchTerm = '';
+
+function saveDone() {
+  localStorage.setItem('gitex_done', JSON.stringify(done));
+}
+
+function saveContacts() {
+  localStorage.setItem('gitex_contacts', JSON.stringify(contacts));
+}
+
+function toggleDone(id, e) {
+  e.stopPropagation();
+  if (done.includes(id)) {
+    done = done.filter(d => d !== id);
+  } else {
+    done.push(id);
+  }
+  saveDone();
+  render();
+}
+
+function toggleExpand(id, e) {
+  e.stopPropagation();
+  const card = document.getElementById('card-' + id);
+  card.classList.toggle('expanded');
+  // Restore saved contact values if exist
+  if (card.classList.contains('expanded') && contacts[id]) {
+    const c = contacts[id];
+    const n = card.querySelector('.f-name'); if (n) n.value = c.name || '';
+    const t = card.querySelector('.f-title'); if (t) t.value = c.title || '';
+    const p = card.querySelector('.f-phone'); if (p) p.value = c.phone || '';
+    const em = card.querySelector('.f-email'); if (em) em.value = c.email || '';
+    const fu = card.querySelector('.f-followup'); if (fu) fu.value = c.followup || '';
+    updateContactPreview(id);
+  }
+}
+
+function saveContact(id, e) {
+  e.stopPropagation();
+  const card = document.getElementById('card-' + id);
+  const name = card.querySelector('.f-name').value.trim();
+  const title = card.querySelector('.f-title').value.trim();
+  const phone = card.querySelector('.f-phone').value.trim();
+  const email = card.querySelector('.f-email').value.trim();
+  const followup = card.querySelector('.f-followup').value.trim();
+  contacts[id] = { name, title, phone, email, followup };
+  saveContacts();
+  updateContactPreview(id);
+  // Flash save button
+  const btn = card.querySelector('.save-contact-btn');
+  btn.textContent = '✓ Sauvegardé';
+  setTimeout(() => { btn.textContent = 'Sauvegarder'; }, 1500);
+}
+
+function updateContactPreview(id) {
+  const card = document.getElementById('card-' + id);
+  if (!card) return;
+  const c = contacts[id];
+  const preview = card.querySelector('.contact-preview');
+  const badge = card.querySelector('.contact-saved-badge');
+  if (c && (c.name || c.phone || c.email || c.followup)) {
+    let html = '';
+    if (c.name) html += `<strong>${c.name}</strong>`;
+    if (c.title) html += ` · ${c.title}`;
+    if (c.phone) html += `<br>📞 ${c.phone}`;
+    if (c.email) html += `<br>✉️ ${c.email}`;
+    if (c.followup) html += `<br>🎯 <em>${c.followup}</em>`;
+    preview.innerHTML = html;
+    preview.classList.add('visible');
+    if (badge) badge.classList.add('visible');
+  } else {
+    preview.classList.remove('visible');
+    if (badge) badge.classList.remove('visible');
+  }
+}
+
+function highlight(text, term) {
+  if (!term) return text;
+  const re = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function render() {
+  const main = document.getElementById('main');
+  const filtered = DATA.filter(o => {
+    const matchSeg = currentSeg === 'all' || o.segment === currentSeg;
+    const matchSearch = !searchTerm || 
+      o.name.toLowerCase().includes(searchTerm) || 
+      o.type.toLowerCase().includes(searchTerm) ||
+      o.pitch.toLowerCase().includes(searchTerm);
+    return matchSeg && matchSearch;
+  });
+
+  // Group by segment
+  const groups = {};
+  const segOrder = ['corporates','vcs','gouvernement','ecosystem','providers'];
+  const segLabels = {
+    corporates: '🏢 Corporates — Intrapreneuriat & incubation',
+    vcs: '💼 VCs, Fonds & Accélérateurs',
+    gouvernement: '🏛️ Instances gouvernementales',
+    ecosystem: '🚀 Écosystème startup',
+    providers: '☁️ Tech Providers — Ressources gratuites'
+  };
+
+  for (const o of filtered) {
+    if (!groups[o.segment]) groups[o.segment] = [];
+    groups[o.segment].push(o);
+  }
+
+  if (filtered.length === 0) {
+    main.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div>Aucune organisation trouvée</div>`;
+  } else {
+    let html = '';
+    for (const seg of segOrder) {
+      if (!groups[seg]) continue;
+      if (currentSeg === 'all') {
+        html += `<div class="section-label">${segLabels[seg]}</div>`;
+      }
+      for (const o of groups[seg]) {
+        const isDone = done.includes(o.id);
+        const hasContact = contacts[o.id] && (contacts[o.id].name || contacts[o.id].phone || contacts[o.id].email || contacts[o.id].followup);
+        const checkEmoji = isDone ? '✅' : '○';
+        const c = contacts[o.id] || {};
+        html += `
+        <div class="card ${isDone ? 'done' : ''}" id="card-${o.id}">
+          <div class="card-header" onclick="toggleExpand('${o.id}', event)">
+            <div class="card-left">
+              <div class="card-name">${highlight(o.name, searchTerm)}</div>
+              <div class="card-meta">
+                <span class="badge ${o.badgeClass}">${o.type}</span>
+                <span class="priority-dot ${o.priority}">${o.priorityLabel}</span>
+                ${hasContact ? '<span class="priority-dot" style="background:rgba(167,139,250,0.15);color:var(--vc)">👤 Contact</span>' : ''}
+              </div>
+            </div>
+            <div class="card-actions">
+              <div class="check-btn" onclick="toggleDone('${o.id}', event)">${checkEmoji}</div>
+              <div class="expand-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="block">
+              <div class="block-label pain">😤 Pain point</div>
+              <div class="block-text">${o.pain}</div>
+            </div>
+            <div class="block">
+              <div class="block-label pitch">💬 Pitch — à dire en 30 secondes</div>
+              <div class="block-text pitch-text">${o.pitch}</div>
+            </div>
+            <div class="block">
+              <div class="block-label ask">✅ Ce qu'on demande</div>
+              <div class="block-text ask-text">${o.ask}</div>
+            </div>
+            <div class="contact-block" onclick="event.stopPropagation()">
+              <div class="contact-label">
+                👤 Contact rencontré
+                <span class="contact-saved-badge ${hasContact ? 'visible' : ''}">Sauvegardé</span>
+              </div>
+              <div class="contact-preview ${hasContact ? 'visible' : ''}"></div>
+              <div class="contact-fields" style="margin-top:${hasContact ? '10px' : '0'}">
+                <div class="contact-row">
+                  <input class="field-input f-name" type="text" placeholder="Nom & Prénom" value="${(c.name||'').replace(/"/g,'&quot;')}">
+                  <input class="field-input f-title" type="text" placeholder="Titre / Poste" value="${(c.title||'').replace(/"/g,'&quot;')}">
+                </div>
+                <div class="contact-row">
+                  <input class="field-input f-phone" type="tel" placeholder="📞 Téléphone" value="${(c.phone||'').replace(/"/g,'&quot;')}">
+                  <input class="field-input f-email" type="email" placeholder="✉️ Email" value="${(c.email||'').replace(/"/g,'&quot;')}">
+                </div>
+                <textarea class="field-textarea f-followup" placeholder="🎯 Objet du follow-up — ex: Envoyer proposal coworking, RDV à fixer, Partager deck CoZone...">${c.followup||''}</textarea>
+                <button class="save-contact-btn" onclick="saveContact('${o.id}', event)">Sauvegarder</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }
+    }
+    main.innerHTML = html;
+    // Restore contact previews
+    for (const o of filtered) {
+      if (contacts[o.id]) updateContactPreview(o.id);
+    }
+  }
+
+  // Stats
+  const mustCount = DATA.filter(o => o.priority === 'must' && (currentSeg === 'all' || o.segment === currentSeg)).length;
+  const fortCount = DATA.filter(o => o.priority === 'fort' && (currentSeg === 'all' || o.segment === currentSeg)).length;
+  const moyenCount = DATA.filter(o => o.priority === 'moyen' && (currentSeg === 'all' || o.segment === currentSeg)).length;
+  document.getElementById('statMust').textContent = mustCount;
+  document.getElementById('statFort').textContent = fortCount;
+  document.getElementById('statMoyen').textContent = moyenCount;
+  document.getElementById('statDone').textContent = done.length;
+
+  // Progress
+  const pct = Math.round((done.length / TOTAL) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = done.length + ' / ' + TOTAL;
+}
+
+function resetAll() {
+  if (confirm('Remettre à zéro la progression et les contacts ?')) {
+    done = [];
+    contacts = {};
+    saveDone();
+    saveContacts();
+    render();
+  }
+}
+
+// Tabs
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentSeg = tab.dataset.seg;
+    render();
+  });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchTerm = e.target.value.toLowerCase().trim();
+  if (searchTerm) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelector('.tab[data-seg="all"]').classList.add('active');
+    currentSeg = 'all';
+  }
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
